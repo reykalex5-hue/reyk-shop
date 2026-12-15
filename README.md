@@ -2,7 +2,7 @@
 
 **REYK** is a clothing brand website made as a portfolio project. It is built with plain HTML, CSS and JavaScript, with no frameworks and no build step.
 
-> Live demo: _add your link here (see "Publish" below)_
+> Live demo: > Live demo: https://reykalex5-hue.github.io/reyk-shop/
 
 ## What it does
 
