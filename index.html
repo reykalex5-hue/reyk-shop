@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REYK</title>
+<meta name="description" content="REYK: clothing for every day. A portfolio project with a look carousel, a shop with filters, product pages and a bag.">
+<meta name="theme-color" content="#071426">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+<header class="menu" id="menu">
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="menu-left" aria-label="Main">
+    <button data-action="home">Home</button>
+    <button data-action="collection">Collection</button>
+    <button data-action="popular">Popular</button>
+    <button data-action="about">About</button>
+  </nav>
+  <button class="brand" data-action="home" aria-label="REYK home">REYK</button>
+  <nav class="menu-right" aria-label="Account">
+    <button data-action="login">Log in</button>
+    <button data-action="register" class="solid">Register</button>
+  </nav>
+</header>
+<div class="title">For every<br>day</div>
+<div class="items" id="items"></div>
+<div class="stage" id="stage"></div>
+<div class="num" id="num"></div>
+<button class="rot" id="rot" aria-label="View look in 360 degrees">360°</button>
+<div class="viewer" id="viewer" hidden>
+  <button class="vclose" id="vclose" aria-label="Close">✕</button>
+  <div class="vstage" id="vstage"><img id="vimg" alt="Look in 360°" draggable="false"></div>
+  <p class="vhint" id="vhint">drag sideways to rotate</p>
+</div>
+<div class="hint">scroll sideways or use the arrow keys</div>
+
+<div class="sheet" id="sheet" hidden>
+  <button class="sclose" id="sclose" aria-label="Close">✕</button>
+  <div class="sbody" id="sbody"></div>
+</div>
+<script src="data.js"></script>
+<script src="cart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

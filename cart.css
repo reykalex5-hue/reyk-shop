@@ -1,0 +1,113 @@
+/* Корзина, кнопка 360°, мелкие правила для всех страниц (подключается последним) */
+
+/* кнопка «Bag» в меню: цвет берётся от страницы (светлый на index, тёмный на остальных) */
+.menu .bag {
+  position: relative;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  background: none;
+  color: inherit;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.menu .bag:hover { background: rgba(127, 127, 127, 0.18); }
+.menu .bag:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.bag-n {
+  display: inline-block;
+  min-width: 18px;
+  margin-left: 6px;
+  padding: 1px 5px;
+  background: #D5C3A2;
+  color: #071426;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-align: center;
+}
+.bag-n[hidden] { display: none; }
+
+/* окно корзины */
+.bagwrap { position: fixed; inset: 0; z-index: 40; font-family: var(--sans); }
+.bagwrap[hidden] { display: none; }
+.bag-back {
+  position: absolute;
+  inset: 0;
+  background: rgba(7, 20, 38, 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.bagpanel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: #071426;
+  color: #fff;
+  border-left: 1px solid rgba(197, 204, 213, 0.25);
+  animation: bagin 0.3s ease both;
+}
+@keyframes bagin { from { transform: translateX(100%); } to { transform: none; } }
+
+.bag-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 22px; border-bottom: 1px solid rgba(197, 204, 213, 0.2); }
+.bag-head h2 { font-family: var(--serif); font-size: 28px; font-weight: 400; letter-spacing: 0.06em; }
+.bag-x { width: 38px; height: 38px; border: 1px solid rgba(197, 204, 213, 0.45); background: none; color: #fff; font-size: 15px; cursor: pointer; }
+.bag-x:hover { background: rgba(255, 255, 255, 0.1); }
+
+.bag-list { flex: 1; overflow: auto; padding: 8px 22px; }
+.bi { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid rgba(197, 204, 213, 0.15); }
+.bi-img { display: block; width: 76px; height: 96px; padding: 6px; background: linear-gradient(160deg, #e8ecf1, #C5CCD5); }
+.bi-img img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.bi-info b { display: block; font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
+.bi-info .meta { display: block; margin-top: 4px; color: #C5CCD5; font-size: 13px; font-weight: 300; }
+.bi-row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.qty { display: inline-flex; align-items: center; border: 1px solid rgba(197, 204, 213, 0.4); }
+.qty button { width: 30px; height: 30px; border: none; background: none; color: #fff; font-size: 16px; cursor: pointer; }
+.qty button:hover { background: rgba(255, 255, 255, 0.1); }
+.qty span { min-width: 28px; font-size: 13px; text-align: center; }
+.bi-rm { border: none; background: none; color: #D5C3A2; font-family: inherit; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.bag-foot { padding: 18px 22px 22px; border-top: 1px solid rgba(197, 204, 213, 0.2); }
+.bag-total { display: flex; justify-content: space-between; margin-bottom: 14px; font-size: 15px; }
+.bag-total b { color: #D5C3A2; font-weight: 600; }
+.bag-go { width: 100%; padding: 14px; border: none; background: #D5C3A2; color: #071426; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+.bag-go:hover { background: #fff; }
+.bag-msg { min-height: 20px; margin-top: 10px; color: #C5CCD5; font-size: 13px; }
+.bag-empty { padding: 40px 0 14px; color: #C5CCD5; text-align: center; }
+.bag-link { display: block; width: fit-content; margin: 0 auto; padding: 12px 22px; border: 1px solid #D5C3A2; color: #D5C3A2; font-size: 12px; letter-spacing: 0.18em; text-decoration: none; text-transform: uppercase; }
+.bag-link:hover { background: #D5C3A2; color: #071426; }
+
+.bag-x:focus-visible, .qty button:focus-visible, .bi-rm:focus-visible, .bag-go:focus-visible, .bag-link:focus-visible, .bi-img:focus-visible { outline: 2px solid #D5C3A2; outline-offset: 2px; }
+
+/* мелочи */
+.rot[hidden] { display: none; }
+button.btn { cursor: pointer; }
+.add-msg { min-height: 22px; margin-top: 14px; font-size: 14px; }
+
+/* меню на средних экранах: чуть компактнее, чтобы четыре пункта + корзина помещались */
+@media (max-width: 1000px) {
+  .menu a, .menu button, .menu .bag { padding: 8px 8px; font-size: 11px; letter-spacing: 0.1em; }
+  .menu .brand { font-size: 19px; letter-spacing: 0.35em; }
+}
+
+/* в телефонном меню кнопка корзины выглядит как остальные пункты */
+@media (max-width: 800px) {
+  /* выпадающее меню на всю ширину (иначе пункты сжимаются до ширины текста) */
+  .menu.open .menu-left, .menu.open .menu-right { justify-self: stretch; width: auto; }
+  .menu.open nav > * { display: flex; align-items: center; height: 46px; padding: 0 20px; text-align: left; }
+  .menu.open .menu-right { top: 236px; }
+  .menu.open .menu-right .bag { width: 100%; font-size: 12px; letter-spacing: 0.2em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bagpanel { animation: none; }
+}
